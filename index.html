@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For You 💕 Happy Valentine's Day</title>
+    <meta
+      name="description"
+      content="A special Valentine's Day surprise made with love ❤️"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ============================================
+       ✨ VALENTINE'S DAY WEBSITE STYLES ✨
+       ============================================ */
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --pink-soft: #ffd6e0;
+        --pink-medium: #ff8fab;
+        --pink-deep: #ff4d6d;
+        --cream: #fff5f0;
+        --lavender: #e8d5f5;
+        --lavender-soft: #f3e8ff;
+        --red-accent: #ff2e63;
+        --red-heart: #e83f6f;
+        --white: #ffffff;
+        --text-dark: #5c374c;
+        --text-light: #8b5e83;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: "Quicksand", sans-serif;
+        background: var(--cream);
+        color: var(--text-dark);
+      }
+
+      /* — Screen container — */
+      .screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        text-align: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.8s ease;
+        z-index: 1;
+      }
+
+      .screen.active {
+        opacity: 1;
+        pointer-events: all;
+        z-index: 10;
+      }
+
+      /* — Animated background gradient — */
+      .bg-gradient {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          var(--cream) 0%,
+          var(--pink-soft) 30%,
+          var(--lavender-soft) 60%,
+          var(--cream) 100%
+        );
+        background-size: 400% 400%;
+        animation: gradientShift 12s ease infinite;
+        z-index: 0;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* — Typography — */
+      .script-font {
+        font-family: "Dancing Script", cursive;
+      }
+
+      h1 {
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(1.8rem, 6vw, 3.2rem);
+        color: var(--pink-deep);
+        margin-bottom: 16px;
+        line-height: 1.3;
+      }
+
+      p {
+        font-size: clamp(1rem, 3.5vw, 1.3rem);
+        color: var(--text-light);
+        line-height: 1.6;
+        max-width: 380px;
+        margin-bottom: 20px;
+      }
+
+      .emoji-big {
+        font-size: clamp(2.5rem, 8vw, 4rem);
+        display: block;
+        margin-bottom: 16px;
+        animation: gentleBounce 2s ease-in-out infinite;
+      }
+
+      @keyframes gentleBounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      /* — Buttons — */
+      .btn {
+        display: inline-block;
+        padding: 14px 36px;
+        border: none;
+        border-radius: 50px;
+        font-family: "Quicksand", sans-serif;
+        font-size: clamp(0.95rem, 3vw, 1.1rem);
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        overflow: hidden;
+        text-decoration: none;
+      }
+
+      .btn-primary {
+        background: linear-gradient(
+          135deg,
+          var(--pink-medium),
+          var(--pink-deep)
+        );
+        color: var(--white);
+        box-shadow: 0 6px 24px rgba(255, 77, 109, 0.35);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px) scale(1.04);
+        box-shadow: 0 10px 32px rgba(255, 77, 109, 0.45);
+      }
+
+      .btn-primary:active {
+        transform: translateY(-1px) scale(0.98);
+      }
+
+      .btn-secondary {
+        background: var(--white);
+        color: var(--pink-deep);
+        border: 2px solid var(--pink-soft);
+        box-shadow: 0 4px 16px rgba(255, 214, 224, 0.5);
+      }
+
+      .btn-secondary:hover {
+        background: var(--pink-soft);
+        transform: translateY(-3px) scale(1.04);
+        box-shadow: 0 8px 24px rgba(255, 214, 224, 0.6);
+      }
+
+      .btn-secondary:active {
+        transform: translateY(-1px) scale(0.98);
+      }
+
+      .btn-group {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        width: 100%;
+        max-width: 300px;
+      }
+
+      @media (min-width: 480px) {
+        .btn-group {
+          flex-direction: row;
+          max-width: 420px;
+          justify-content: center;
+        }
+      }
+
+      .btn-next {
+        margin-top: 12px;
+        background: linear-gradient(
+          135deg,
+          var(--lavender),
+          var(--pink-medium)
+        );
+        color: var(--white);
+        box-shadow: 0 6px 20px rgba(232, 213, 245, 0.5);
+      }
+
+      .btn-next:hover {
+        transform: translateY(-3px) scale(1.04);
+        box-shadow: 0 10px 28px rgba(232, 213, 245, 0.6);
+      }
+
+      /* — GIF Container — */
+      .gif-container {
+        width: clamp(180px, 55vw, 280px);
+        height: clamp(180px, 55vw, 280px);
+        border-radius: 24px;
+        overflow: hidden;
+        margin-bottom: 20px;
+        box-shadow: 0 8px 32px rgba(255, 143, 171, 0.25);
+        border: 3px solid var(--white);
+        background: var(--white);
+      }
+
+      .gif-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* — Music toggle button — */
+      .music-toggle {
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        z-index: 1000;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 2px solid var(--pink-soft);
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(8px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 20px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 16px rgba(255, 143, 171, 0.2);
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .music-toggle.visible {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      .music-toggle:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(255, 143, 171, 0.35);
+      }
+
+      .music-toggle.playing {
+        animation: musicPulse 1.5s ease-in-out infinite;
+        border-color: var(--pink-medium);
+      }
+
+      @keyframes musicPulse {
+        0%,
+        100% {
+          box-shadow: 0 4px 16px rgba(255, 143, 171, 0.2);
+        }
+        50% {
+          box-shadow: 0 4px 24px rgba(255, 77, 109, 0.4);
+        }
+      }
+
+      /* — Floating hearts — */
+      .floating-hearts {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 5;
+        overflow: hidden;
+      }
+
+      .float-heart {
+        position: absolute;
+        bottom: -40px;
+        font-size: 20px;
+        animation: floatUp linear forwards;
+        opacity: 0.7;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) rotate(0deg) scale(0.8);
+          opacity: 0.8;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-110vh) rotate(45deg) scale(1.2);
+          opacity: 0;
+        }
+      }
+
+      /* — Confetti — */
+      .confetti-piece {
+        position: absolute;
+        top: -20px;
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        animation: confettiFall linear forwards;
+        opacity: 0.9;
+      }
+
+      @keyframes confettiFall {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(110vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      /* — Screen-specific styles — */
+
+      /* Landing screen sparkles */
+      .sparkle {
+        position: absolute;
+        font-size: 14px;
+        animation: sparkleFloat 3s ease-in-out infinite;
+        opacity: 0.5;
+      }
+
+      @keyframes sparkleFloat {
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+          opacity: 0.3;
+        }
+        50% {
+          transform: translateY(-15px) scale(1.3);
+          opacity: 0.8;
+        }
+      }
+
+      /* Screen entrance animation */
+      .screen.active .screen-content {
+        animation: slideUp 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      }
+
+      @keyframes slideUp {
+        0% {
+          transform: translateY(40px);
+          opacity: 0;
+        }
+        100% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .screen-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+      }
+
+      /* — Final screen — */
+      #final-screen h1 {
+        font-size: clamp(2rem, 7vw, 3.5rem);
+        background: linear-gradient(
+          135deg,
+          var(--pink-deep),
+          var(--red-heart),
+          var(--pink-medium)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 12px;
+      }
+
+      #final-screen .subtitle {
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(1.3rem, 4.5vw, 2rem);
+        color: var(--pink-medium);
+        margin-bottom: 24px;
+      }
+
+      .big-heart {
+        font-size: clamp(4rem, 15vw, 8rem);
+        display: block;
+        margin-bottom: 20px;
+        animation: heartbeat 1.2s ease-in-out infinite;
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        15% {
+          transform: scale(1.15);
+        }
+        30% {
+          transform: scale(1);
+        }
+        45% {
+          transform: scale(1.1);
+        }
+        60% {
+          transform: scale(1);
+        }
+      }
+
+      /* — Letter-style message card — */
+      .love-card {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 28px 24px;
+        max-width: 380px;
+        width: 90%;
+        box-shadow: 0 8px 32px rgba(255, 143, 171, 0.18);
+        border: 1px solid rgba(255, 214, 224, 0.6);
+        margin-bottom: 20px;
+      }
+
+      .love-card p {
+        margin-bottom: 0;
+        max-width: 100%;
+      }
+
+      /* — Scroll indicator — */
+      .tiny-hearts-row {
+        display: flex;
+        gap: 6px;
+        margin-top: 20px;
+        opacity: 0.5;
+      }
+
+      .tiny-hearts-row .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--pink-soft);
+        transition: all 0.4s ease;
+      }
+
+      .tiny-hearts-row .dot.active {
+        background: var(--pink-deep);
+        transform: scale(1.3);
+      }
+
+      /* — Typewriter effect — */
+      .typewriter {
+        overflow: hidden;
+        border-right: 2px solid var(--pink-medium);
+        white-space: nowrap;
+        animation:
+          typing 2.5s steps(40) forwards,
+          blink 0.75s step-end infinite;
+        max-width: fit-content;
+      }
+
+      @keyframes typing {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+        }
+      }
+
+      @keyframes blink {
+        50% {
+          border-color: transparent;
+        }
+      }
+
+      /* — Responsive tweaks — */
+      @media (max-height: 650px) {
+        .gif-container {
+          width: clamp(140px, 40vw, 200px);
+          height: clamp(140px, 40vw, 200px);
+        }
+        h1 {
+          font-size: clamp(1.5rem, 5vw, 2.2rem);
+          margin-bottom: 10px;
+        }
+        p {
+          font-size: clamp(0.9rem, 3vw, 1.1rem);
+          margin-bottom: 12px;
+        }
+        .love-card {
+          padding: 18px 16px;
+        }
+        .btn {
+          padding: 12px 28px;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .love-card {
+          max-width: 500px;
+          padding: 36px 32px;
+        }
+        .btn-group {
+          flex-direction: row;
+          gap: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ✧ Animated Background ✧ -->
+    <div class="bg-gradient"></div>
+
+    <!-- ✧ Floating Hearts Container ✧ -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- ═══════════════════════════════════════════
+       🎵 BACKGROUND MUSIC
+       ═══════════════════════════════════════════
+       INSTRUCTIONS: Replace the src below with
+       the URL or local path to your audio file.
+       Recommended: "A Thousand Years" by Christina Perri
+       ═══════════════════════════════════════════ -->
+    <audio id="bgMusic" loop preload="auto">
+      <!-- ⚠️ PLACEHOLDER: Replace this with your own audio file URL -->
+      <source
+        src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+        type="audio/mpeg"
+      />
+      <!-- 
+      To use "A Thousand Years" by Christina Perri:
+      1. Upload the MP3 to your project folder
+      2. Replace the src above with: src="a-thousand-years.mp3"
+      OR use a streaming link if you have one.
+    --></audio>
+
+    <!-- 🎵 Music Toggle Button -->
+    <button
+      class="music-toggle"
+      id="musicToggle"
+      aria-label="Toggle music"
+      title="Play / Pause Music"
+    >
+      🎵
+    </button>
+
+    <!-- ═══════════════════════════════════════════
+       SCREEN 1: Landing Screen
+       ═══════════════════════════════════════════ -->
+    <div class="screen active" id="screen-1">
+      <!-- Decorative sparkles -->
+      <span class="sparkle" style="top: 15%; left: 12%; animation-delay: 0s"
+        >✨</span
+      >
+      <span class="sparkle" style="top: 25%; right: 15%; animation-delay: 0.5s"
+        >💫</span
+      >
+      <span class="sparkle" style="bottom: 30%; left: 18%; animation-delay: 1s"
+        >✨</span
+      >
+      <span
+        class="sparkle"
+        style="bottom: 20%; right: 10%; animation-delay: 1.5s"
+        >💖</span
+      >
+      <span class="sparkle" style="top: 10%; left: 50%; animation-delay: 0.8s"
+        >💕</span
+      >
+
+      <div class="screen-content" style="opacity: 1">
+        <span class="emoji-big">💕</span>
+        <h1>Hello Sirigari Sathvika</h1>
+        <!-- ✏️ CUSTOMIZE: Change the message below -->
+        <p>
+          Ela unnavu Em chestunnav, Anni pakkana petti, just look at this privately
+        </p>
+        <button class="btn btn-primary" onclick="goToScreen(2)">
+          Tap to begin 💌
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+       SCREEN 2: Fun Interaction
+       ═══════════════════════════════════════════ -->
+    <div class="screen" id="screen-2">
+      <div class="screen-content">
+        <div class="gif-container">
+          <!-- 🖼️ CUSTOMIZE: Replace GIF URL below (Dudu Bubu - excited/curious) -->
+          <img
+            src="https://media.tenor.com/DmLXGbELO60AAAAj/bubu-dudu-bubu-dudu-happy.gif"
+            alt="Cute love animation"
+            loading="lazy"
+          />
+        </div>
+        <h1>Are you ready?</h1>
+        <p>For our first Valentine's surprise? 🥰</p>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="goToScreen(3)">
+            Yes 😍
+          </button>
+          <button class="btn btn-secondary" onclick="goToScreen(3)">
+            Of course!! 💖
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+       SCREEN 3: Love Reveal 1
+       ═══════════════════════════════════════════ -->
+    <div class="screen" id="screen-3">
+      <div class="screen-content">
+        <div class="gif-container">
+          <!-- 🖼️ CUSTOMIZE: Replace GIF URL (Dudu Bubu - blushing) -->
+          <img
+            src="https://media.tenor.com/PXKZhCEfEfsAAAAj/bubu-bubu-dudu.gif"
+            alt="Cute blushing animation"
+            loading="lazy"
+          />
+        </div>
+        <div class="love-card">
+          <!-- ✏️ CUSTOMIZE: Change this romantic message -->
+          <p>
+
+I made something special for you — just because you deserve all the love in the world.
+It may be a small gift, but its made with a lot of love.
+
+Happy First Valentines Day, Sathvika 💕
+          </p>
+        </div>
+        <button class="btn btn-next" onclick="goToScreen(4)">Next 💌</button>
+        <div class="tiny-hearts-row">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+       SCREEN 4: Love Reveal 2
+       ═══════════════════════════════════════════ -->
+    <div class="screen" id="screen-4">
+      <div class="screen-content">
+        <div class="gif-container">
+          <!-- 🖼️ CUSTOMIZE: Replace GIF URL (Dudu Bubu - hugging) -->
+          <img
+            src="https://media.tenor.com/x_C5oaLo14IAAAAj/bubu-hug-dudu-bubu-hug.gif"
+            alt="Cute hug animation"
+            loading="lazy"
+          />
+        </div>
+        <div class="love-card">
+          <!-- ✏️ CUSTOMIZE: Change this romantic/funny message -->
+          <p>
+            On this Valentines Day, I just want to say this:
+
+Our journey is long, but every step with you feels right.
+You turn everyday moments into sweet memories.
+When the world feels heavy and life gets hard, your hug is enough.
+
+Against the worlds noise, your love feels like peace.
+          </p>
+        </div>
+        <button class="btn btn-next" onclick="goToScreen(5)">Next 💌</button>
+        <div class="tiny-hearts-row">
+          <span class="dot"></span>
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+       SCREEN 5: Love Reveal 3
+       ═══════════════════════════════════════════ -->
+    <div class="screen" id="screen-5">
+      <div class="screen-content">
+        <div class="gif-container">
+          <!-- 🖼️ CUSTOMIZE: Replace GIF URL (Dudu Bubu - hearts/jumping) -->
+          <img
+            src="https://media.tenor.com/x_C5oaLo14IAAAAj/bubu-hug-dudu-bubu-hug.gif"
+            alt="Cute hug animation"
+            loading="lazy"
+          />
+        </div>
+        <div class="love-card">
+          <!-- ✏️ CUSTOMIZE: Change this romantic/funny message -->
+          <p>
+            Thank you for being YOU.
+For every laugh, every hug, and every “I love you” — you make life so much sweeter 🍰💗
+
+Youre my favorite notification,
+my best good morning,
+and the reason I smile everyday 😊✨
+
+I know its hard right now, and I know you miss me a lot.
+I miss you too — more than words can say.
+          </p>
+        </div>
+        <button class="btn btn-next" onclick="goToScreen(6)">Next 💌</button>
+        <div class="tiny-hearts-row">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot active"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+       SCREEN 6: Love Reveal 4
+       ═══════════════════════════════════════════ -->
+    <div class="screen" id="screen-6">
+      <div class="screen-content">
+        <div class="gif-container">
+          <!-- 🖼️ CUSTOMIZE: Replace GIF URL (Dudu Bubu - sending hearts) -->
+          <img
+            src="https://media.tenor.com/PXKZhCEfEfsAAAAj/bubu-bubu-dudu.gif"
+            alt="Cute blushing animation"
+            loading="lazy"
+          />
+        </div>
+        </div>
+        <div class="love-card">
+          <!-- ✏️ CUSTOMIZE: Change this romantic message -->
+          <p>
+            Thank you for coming into my life.
+Thank you for all the little things that mean everything to me:
+
+The light toy, Ganesh, bunny, letters, shirts, rose —
+and most importantly, your love and care ❤️
+
+I cant wait to meet you, see you,
+and talk on long empty roads — just the two of us.
+          </p>
+        </div>
+        <button class="btn btn-next" onclick="goToScreen(7)">
+          One more… 💌
+        </button>
+        <div class="tiny-hearts-row">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot active"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+       SCREEN 7: Final Screen
+       ═══════════════════════════════════════════ -->
+    <div class="screen" id="screen-7" id="final-screen">
+      <div class="screen-content">
+        <span class="big-heart">❤️</span>
+        <!-- ✏️ CUSTOMIZE: Replace with your girlfriend's name -->
+        <h1>I Love You</h1>
+        <p class="subtitle script-font">Happy First Valentine's Day 💕</p>
+        <div class="love-card">
+          <!-- ✏️ CUSTOMIZE: Your final heartfelt message -->
+          <p>
+            Valentines Day may end, but our love never will.
+
+This is just the beginning of us.
+I promise to love you, annoy you, make you laugh,
+and be your biggest fan — today and every day after.
+
+I cant wait to walk this life with you,
+Nannulu, Kannalu, Bujjulu — my Bubu Sathvika 💖
+You are my whole heart.
+          </p>
+        </div>
+        <div class="gif-container" style="margin-top: 8px">
+          <!-- 🖼️ CUSTOMIZE: Replace GIF URL (Dudu Bubu - big love/kiss) -->
+          <img
+            src="https://media1.tenor.com/m/pVTyiTGidkQAAAAC/bubu-kiss-dudu-kiss-kiss.gif"
+            alt="Cute love animation"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+       ✨ JAVASCRIPT
+       ═══════════════════════════════════════════ -->
+    <script>
+      // ——— State ———
+      let currentScreen = 1;
+      let musicStarted = false;
+      let isMusicPlaying = false;
+
+      // ——— DOM References ———
+      const bgMusic = document.getElementById("bgMusic");
+      const musicToggle = document.getElementById("musicToggle");
+      const floatingHeartsContainer = document.getElementById("floatingHearts");
+
+      // ——— Screen Navigation ———
+      function goToScreen(screenNum) {
+        // Hide current screen
+        const current = document.getElementById(`screen-${currentScreen}`);
+        if (current) {
+          current.classList.remove("active");
+        }
+
+        // Show target screen
+        const target = document.getElementById(`screen-${screenNum}`);
+        if (target) {
+          // Small delay so the fade-out starts first
+          setTimeout(() => {
+            target.classList.add("active");
+          }, 300);
+        }
+
+        currentScreen = screenNum;
+
+        // Start music on first interaction (Screen 1 → Screen 2)
+        if (!musicStarted && screenNum === 2) {
+          startMusic();
+        }
+
+        // Spawn a few floating hearts on each click
+        spawnClickHearts(5);
+
+        // On final screen, trigger the big celebration
+        if (screenNum === 7) {
+          triggerCelebration();
+        }
+      }
+
+      // ——— Music Controls ———
+      function startMusic() {
+        bgMusic.volume = 0.35; // ~35% volume
+        bgMusic
+          .play()
+          .then(() => {
+            musicStarted = true;
+            isMusicPlaying = true;
+            musicToggle.classList.add("visible", "playing");
+            musicToggle.textContent = "🎵";
+          })
+          .catch((err) => {
+            console.log("Music autoplay blocked:", err);
+            // Show the button so user can manually start
+            musicToggle.classList.add("visible");
+            musicToggle.textContent = "🔇";
+          });
+      }
+
+      musicToggle.addEventListener("click", () => {
+        if (isMusicPlaying) {
+          bgMusic.pause();
+          isMusicPlaying = false;
+          musicToggle.classList.remove("playing");
+          musicToggle.textContent = "🔇";
+        } else {
+          bgMusic.volume = 0.35;
+          bgMusic
+            .play()
+            .then(() => {
+              isMusicPlaying = true;
+              musicToggle.classList.add("playing");
+              musicToggle.textContent = "🎵";
+            })
+            .catch((err) => console.log("Music play error:", err));
+        }
+      });
+
+      // ——— Floating Hearts ———
+      function spawnClickHearts(count) {
+        const hearts = ["💕", "💖", "💗", "💓", "❤️", "🩷", "💘", "🌸"];
+        for (let i = 0; i < count; i++) {
+          const heart = document.createElement("span");
+          heart.classList.add("float-heart");
+          heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+          heart.style.left = Math.random() * 100 + "%";
+          heart.style.fontSize = 14 + Math.random() * 18 + "px";
+          heart.style.animationDuration = 3 + Math.random() * 4 + "s";
+          heart.style.animationDelay = Math.random() * 1 + "s";
+          floatingHeartsContainer.appendChild(heart);
+
+          // Clean up after animation
+          setTimeout(() => heart.remove(), 8000);
+        }
+      }
+
+      // ——— Final Celebration ———
+      function triggerCelebration() {
+        // Burst of floating hearts
+        let burst = 0;
+        const burstInterval = setInterval(() => {
+          spawnClickHearts(6);
+          burst++;
+          if (burst > 5) clearInterval(burstInterval);
+        }, 600);
+
+        // Confetti
+        spawnConfetti(60);
+
+        // Continuous gentle hearts
+        setInterval(() => spawnClickHearts(2), 3000);
+      }
+
+      function spawnConfetti(count) {
+        const colors = [
+          "#FFD6E0",
+          "#FF8FAB",
+          "#FF4D6D",
+          "#E8D5F5",
+          "#FF2E63",
+          "#FFF5F0",
+          "#FFB3C6",
+          "#C9A0DC",
+        ];
+        const container = floatingHeartsContainer;
+
+        for (let i = 0; i < count; i++) {
+          const piece = document.createElement("div");
+          piece.classList.add("confetti-piece");
+          piece.style.left = Math.random() * 100 + "%";
+          piece.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+          piece.style.width = 6 + Math.random() * 8 + "px";
+          piece.style.height = 6 + Math.random() * 8 + "px";
+          piece.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
+          piece.style.animationDuration = 2 + Math.random() * 3 + "s";
+          piece.style.animationDelay = Math.random() * 2 + "s";
+          container.appendChild(piece);
+
+          setTimeout(() => piece.remove(), 6000);
+        }
+      }
+
+      // ——— Ambient floating hearts on landing ———
+      function ambientHearts() {
+        if (currentScreen === 1) {
+          spawnClickHearts(1);
+        }
+      }
+      setInterval(ambientHearts, 2500);
+
+      // ——— Spawn initial sparkles ———
+      spawnClickHearts(3);
+    </script>
+  </body>
+</html>
